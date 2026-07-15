@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Namrun — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #F3ECD9;
+    --paper-deep: #ECE2C6;
+    --ink: #24321F;
+    --ink-soft: #4C5A44;
+    --brass: #A9762F;
+    --brass-deep: #8A5E22;
+    --maroon: #7A2430;
+    --line: #C9B98C;
+    --card: #FBF7EA;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Work Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Ridge divider ---------- */
+  .ridge{
+    width:100%;
+    height: 22px;
+    display:block;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position: relative;
+    padding: 64px 24px 48px;
+    text-align:center;
+    background:
+      radial-gradient(120% 100% at 50% -20%, rgba(169,118,47,0.16), transparent 60%),
+      var(--paper);
+    overflow:hidden;
+  }
+  .hero .eyebrow{
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--brass-deep);
+    font-weight:600;
+    margin-bottom: 14px;
+  }
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-size: clamp(40px, 10vw, 68px);
+    line-height: 1.02;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .hero .sub{
+    font-size: 15px;
+    color: var(--ink-soft);
+    max-width: 420px;
+    margin: 0 auto;
+    line-height:1.55;
+  }
+  .hero .loc{
+    margin-top: 22px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* mountain ridge svg under hero */
+  .hero-ridge{
+    display:block;
+    width:100%;
+    height:34px;
+    margin-top: 36px;
+  }
+
+  /* ---------- Sticky trail nav ---------- */
+  nav.trail{
+    position: sticky;
+    top:0;
+    z-index: 50;
+    background: rgba(243,236,217,0.96);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  nav.trail::-webkit-scrollbar{ display:none; }
+  nav.trail a{
+    display:inline-block;
+    font-family:'Work Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration:none;
+    padding: 7px 13px;
+    margin-right: 6px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    transition: all .18s ease;
+  }
+  nav.trail a.active,
+  nav.trail a:hover{
+    background: var(--maroon);
+    border-color: var(--maroon);
+    color: var(--paper);
+  }
+
+  /* ---------- Sections ---------- */
+  main{
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 8px 20px 40px;
+  }
+
+  section.category{
+    padding-top: 46px;
+    scroll-margin-top: 58px;
+  }
+
+  .cat-head{
+    display:flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .cat-num{
+    font-family:'Fraunces', serif;
+    font-size: 14px;
+    color: var(--brass-deep);
+    font-weight:600;
+  }
+  .cat-head h2{
+    font-family:'Fraunces', serif;
+    font-weight: 700;
+    font-size: clamp(26px, 6vw, 32px);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .cat-note{
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin: 0 0 18px;
+    font-style: italic;
+  }
+
+  ul.items{
+    list-style:none;
+    margin: 0;
+    padding: 0;
+  }
+  ul.items li{
+    display:flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 11px 0;
+    border-bottom: 1px dotted var(--line);
+  }
+  ul.items li:last-child{ border-bottom:none; }
+
+  .item-name{
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .item-name small{
+    display:block;
+    font-size: 11.5px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+  .leader{
+    flex: 1;
+    border-bottom: 1px dotted var(--line);
+    transform: translateY(-4px);
+    min-width: 12px;
+  }
+  .price{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 15.5px;
+    color: var(--maroon);
+    white-space: nowrap;
+  }
+  .price::before{
+    content: "Rs. ";
+    font-family:'Work Sans', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--brass-deep);
+  }
+
+  /* ---------- Multi-column price table (Momo, Beer) ---------- */
+  table.price-table{
+    width:100%;
+    border-collapse: collapse;
+    margin-top: 4px;
+  }
+  table.price-table th{
+    font-family:'Work Sans', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--brass-deep);
+    text-align: right;
+    padding: 0 0 10px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.price-table th:first-child{
+    text-align:left;
+    padding-left:0;
+  }
+  table.price-table td{
+    padding: 11px 0 11px 10px;
+    border-bottom: 1px dotted var(--line);
+    font-size: 14.5px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  table.price-table tr:last-child td{ border-bottom:none; }
+  table.price-table td:first-child{
+    text-align:left;
+    padding-left:0;
+    font-weight:500;
+    color: var(--ink);
+    white-space: normal;
+  }
+  table.price-table td.price-cell{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    color: var(--maroon);
+  }
+  table.price-table td.price-cell::before{
+    content: "Rs. ";
+    font-family:'Work Sans', sans-serif;
+    font-weight:600;
+    font-size: 10.5px;
+    color: var(--brass-deep);
+  }
+  section#beer td.price-cell::before{ color: var(--maroon); }
+
+  /* Hard drinks gets a darker card treatment to set it apart */
+  section#hard-drinks .price::before{ color: var(--maroon); }
+  section#hard-drinks{
+    background: var(--paper-deep);
+    margin: 46px -20px 0;
+    padding: 46px 20px 40px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  footer{
+    text-align:center;
+    padding: 34px 20px 50px;
+    color: var(--ink-soft);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+  footer .name{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    color: var(--ink);
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  @media (min-width: 560px){
+    ul.items{ column-gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">Est. in the hills</div>
+  <h1>Hotel Namrun</h1>
+  <p class="sub">Tea, khaja &amp; khana sets, sekuwa off the coals, and a well-stocked bar — everything on one card.</p>
+  <div class="loc">Full Menu &amp; Price List</div>
+  <svg class="hero-ridge" viewBox="0 0 640 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <polyline points="0,34 60,10 120,26 180,4 240,22 300,8 360,28 420,12 480,24 540,6 600,20 640,14"
+      fill="none" stroke="#A9762F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
+  </svg>
+</header>
+
+<nav class="trail" id="trailNav">
+  <a href="#coffee-tea">Coffee &amp; Tea</a>
+  <a href="#khana-set">Khana Set</a>
+  <a href="#khaja-set">Khaja Set</a>
+  <a href="#chowmein">Chowmein</a>
+  <a href="#momo">Momo</a>
+  <a href="#drinks">Drinks</a>
+  <a href="#main-course">Main Course</a>
+  <a href="#choila">Choila</a>
+  <a href="#sekuwa">Sekuwa &amp; Tas</a>
+  <a href="#nonveg-snacks">Non-Veg Snacks</a>
+  <a href="#sadeko">Sadeko</a>
+  <a href="#hard-drinks">Hard Drinks</a>
+  <a href="#beer">Beer</a>
+</nav>
+
+<main>
+
+  <section class="category" id="coffee-tea">
+    <div class="cat-head"><span class="cat-num">01</span><h2>Coffee &amp; Tea</h2></div>
+    <ul class="items">
+      <li><span class="item-name">Milk Tea</span><span class="leader"></span><span class="price">30</span></li>
+      <li><span class="item-name">Milk Coffee</span><span class="leader"></span><span class="price">80</span></li>
+      <li><span class="item-name">Black Tea</span><span class="leader"></span><span class="price">20</span></li>
+      <li><span class="item-name">Black Coffee</span><span class="leader"></span><span class="price">50</span></li>
+      <li><span class="item-name">Hot Lemon</span><span class="leader"></span><span class="price">40</span></li>
+      <li><span class="item-name">Hot Lemon &amp; Honey</span><span class="leader"></span><span class="price">100</span></li>
+    </ul>
+  </section>
+
+  <section class="category" id="khana-set">
+    <div class="cat-head"><span class="cat-num">02</span><h2>Khana Set</h2></div>
+    <ul class="items">
+      <li><span class="item-name">Sada Khana</span><span class="leader"></span><span class="price">150</span></li>
+      <li><span class="item-name">Chicken Khana Set</span><span class="leader"></span><span class="price">250</span></li>
+      <li><span class="item-name">Buff Khana Set</span><span class="leader"></span><span class="price">250</span></li>
+      <li><span class="item-name">Mutton Khana Set</span><span class="leader"></span><span class="price">350</span></li>
+      <li><span class="item-name">Omlet Khana Set</span><span class="leader"></span><span class="price">190</span></li>
+    </ul>
+  </section>
+
+  <section class="category" id="khaja-set">
+    <div class="cat-head"><span class="cat-num">03</span><h2>Khaja Set</h2></div>
+    <ul class="items">
+      <li><span class="item-name">Veg Khaja Set</span><span class="leader"></span><span class="price">120</span></li>
+      <li><span class="item-name">Buff Khaja Set</span><span class="leader"></span><span class="price">250</span></li>
+      <li><span class="item-name">Chicken Khaja Set</span><span class="leader"></span><span class="price">250</span></li>
+      <li><span class="item-name">Bhutun Khaja Set</span><span class="leader"></span><span class="price">250</span></li>
+      <li><span class="item-name">Pangra Khaja Set</span><span class="leader"></span><span class="price">250</span></li>
+      <li><span class="item-name">Mutton Khaja Set</span><span class="leader"></span><span class="price">350</span></li>
+    </ul>
+  </section>
+
+  <section class="category" id="chowmein">
+    <div class="cat-head"><span class="cat-num">04</span><h2>Chowmein</h2></div>
+    <ul class="items">
+      <li><span class="item-name">Veg</span><span class="leader"></span><span class="price">120</span></li>
+      <li><span class="item-name">Buff</span><span class="leader"></span><span class="price">160</span></li>
+      <li><span class="item-name">Chicken</span><span class="leader"></span><span class="price">160</span></li>
+      <li><span class="item-name">Sausage</span><span class="leader"></span><span class="price">160</span></li>
+      <li><span class="item-name">Egg</span><span class="leader"></span><span class="price">140</span></li>
+    </ul>
+  </section>
+
+  <section class="category" id="momo">
+    <div class="cat-head"><span class="cat-num">05</span><h2>Momo</h2></div>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Steam</th>
+          <th>Fry</th>
+          <th>Jhol</th>
+          <th>Chilly</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Chicken Momo</td>
+          <td class="price-cell">200</td>
+          <td class="price-cell">200</td>
+          <td class="price-cell">200</td>
+          <td class="price-cell">230</td>
+        </tr>
+        <tr>
+          <td>Buff Momo</td>
+          <td class="price-cell">130</td>
+          <td class="price-cell">200</td>
+          <td class="price-cell">200</td>
+          <td class="price-cell">230</td>
+        </tr>
+        <tr>
+          <td>Veg Momo</td>
+          <td class="price-cell">100</td>
+          <td class="price-cell">150</td>
+          <td class="price-cell">150</td>
+          <td class="price-cell">180</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="category" id="drinks">
+    <div class="cat-head"><span class="cat-num">06</span><h2>Drinks</h2></div>
+    <ul class="items">
+      <li><span class="item-name">Sprite / Coke / Fanta / Dew / Pepsi / Slice</span><span class="leader"></span><span class="price">70</span></li>
+      <li><span class="item-name">Red Bull</span><span class="leader"></span><span class="price">130</span></li>
+      <li><span class="item-name">XTreme</span><span class="leader"></span><span class="price">140</span></li>
+      <li><span class="item-name">Fruity</span><span class="leader"></span><span class="price">30</span></li>
+    </ul>
+  </section>
+
+  <section class="category" id="main-course">
+    <div class="cat-head"><span class="cat-num">07</span><h2>Main Course</h2></div>
+    <ul class="items">
+      <li><span class="item-name">Chicken Chilly</span><span class="leader"></span><span class="price">200</span></li>
+      <li><span class="item-name">Buff Chilly</span><span class="leader"></span><span class="price">200</span></li>
+    </ul>
+  </section>
+
+  <section class="category" id="choila">
+    <div class="cat-head"><span class="cat-num">08</span><h2>Choila</h2></div>
+    <ul class="items">
+      <li><span class="item-name">Chicken Choila</span><span class="leader"></span><span class="price">200</span></li>
+      <li><span class="item-name">Buff Choila</span><span class="leader"></span><span class="price">200</span></li>
+      <li><span class="item-name">Mutton Choila</span><span class="leader"></span><span class="price">300</span></li>
+    </ul>
+  </section>
+
+  <section class="category" id="sekuwa">
+    <div class="cat-head"><span class="cat-num">09</span><h2>Sekuwa &amp; Tas Set</h2></div>
+    <ul class="items">
+      <li><span class="item-name">Chicken Sekuwa</span><span class="leader"></span><span class="price">200</span></li>
+      <li><span class="item-name">Buff Sekuwa</span><span class="leader"></span><span class="price">200</span></li>
+      <li><span class="item-name">Mutton</span><span class="leader"></span><span class="price">400</span></li>
+      <li><span class="item-name">Bore (Wild Boar)</span><span class="leader"></span><span class="price">500</span></li>
+      <li><span class="item-name">Pork</span><span class="leader"></span><span class="price">350</span></li>
+    </ul>
+  </section>
+
+  <section class="category" id="nonveg-snacks">
+    <div class="cat-head"><span class="cat-num">10</span><h2>Non-Veg Snacks</h2></div>
+    <ul class="items">
+      <li><span class="item-name">Grill Chicken Wing</span><span class="leader"></span><span class="price">200</span></li>
+      <li><span class="item-name">Chicken Sadheko</span><span class="leader"></span><span class="price">300</span></li>
+      <li><span class="item-name">Chicken Kurkure</span><span class="leader"></span><span class="price">250</span></li>
+      <li><span class="item-name">Chicken Pangra</span><span class="leader"></span><span class="price">200</span></li>
+      <li><span class="item-name">Bhutan <small style="display:inline">(Buff, Mutton)</small></span><span class="leader"></span><span class="price">200</span></li>
+      <li><span class="item-name">Pork Fry</span><span class="leader"></span><span class="price">300</span></li>
+      <li><span class="item-name">Fish Fry <small style="display:inline">(2 pcs)</small></span><span class="leader"></span><span class="price">150</span></li>
+      <li><span class="item-name">Chicken Tawa</span><span class="leader"></span><span class="price">250</span></li>
+      <li><span class="item-name">Chicken Roast</span><span class="leader"></span><span class="price">250</span></li>
+    </ul>
+  </section>
+
+  <section class="category" id="sadeko">
+    <div class="cat-head"><span class="cat-num">11</span><h2>Sadeko</h2></div>
+    <ul class="items">
+      <li><span class="item-name">Chicken</span><span class="leader"></span><span class="price">200</span></li>
+      <li><span class="item-name">Mutton</span><span class="leader"></span><span class="price">300</span></li>
+      <li><span class="item-name">Buff</span><span class="leader"></span><span class="price">200</span></li>
+      <li><span class="item-name">Pork</span><span class="leader"></span><span class="price">250</span></li>
+      <li><span class="item-name">Bore</span><span class="leader"></span><span class="price">400</span></li>
+      <li><span class="item-name">Bhatmas</span><span class="leader"></span><span class="price">100</span></li>
+      <li><span class="item-name">Peanuts</span><span class="leader"></span><span class="price">100</span></li>
+    </ul>
+  </section>
+
+  <section class="category" id="hard-drinks">
+    <div class="cat-head"><span class="cat-num">12</span><h2>Hard Drinks</h2></div>
+    <p class="cat-note">Please drink responsibly.</p>
+    <ul class="items">
+      <li><span class="item-name">Red Label</span><span class="leader"></span><span class="price">7700</span></li>
+      <li><span class="item-name">Black Label</span><span class="leader"></span><span class="price">9400</span></li>
+      <li><span class="item-name">J.D Hot</span><span class="leader"></span><span class="price">8700</span></li>
+      <li><span class="item-name">Chivas</span><span class="leader"></span><span class="price">9400</span></li>
+      <li><span class="item-name">VAT 69</span><span class="leader"></span><span class="price">7000</span></li>
+      <li><span class="item-name">Highlander</span><span class="leader"></span><span class="price">1600</span></li>
+      <li><span class="item-name">Mustang</span><span class="leader"></span><span class="price">1600</span></li>
+      <li><span class="item-name">Golden Oak</span><span class="leader"></span><span class="price">1650</span></li>
+      <li><span class="item-name">Signature</span><span class="leader"></span><span class="price">3500</span></li>
+      <li><span class="item-name">Old Durbar</span><span class="leader"></span><span class="price">3500</span></li>
+      <li><span class="item-name">Khukuri Rum</span><span class="leader"></span><span class="price">2600</span></li>
+      <li><span class="item-name">Ruslan Vodka</span><span class="leader"></span><span class="price">2700</span></li>
+      <li><span class="item-name">8848 Vodka</span><span class="leader"></span><span class="price">2600</span></li>
+      <li><span class="item-name">Wine</span><span class="leader"></span><span class="price">950</span></li>
+    </ul>
+  </section>
+
+  <section class="category" id="beer">
+    <div class="cat-head"><span class="cat-num">13</span><h2>Beer</h2></div>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Beer</th>
+          <th>Bottle</th>
+          <th>Can</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Carlsberg</td>
+          <td class="price-cell">600</td>
+          <td class="price-cell">450</td>
+        </tr>
+        <tr>
+          <td>Tuborg</td>
+          <td class="price-cell">550</td>
+          <td class="price-cell">400</td>
+        </tr>
+        <tr>
+          <td>Gorkha</td>
+          <td class="price-cell">450</td>
+          <td class="price-cell">350</td>
+        </tr>
+        <tr>
+          <td>Barahsinghe</td>
+          <td class="price-cell">550</td>
+          <td class="price-cell">450</td>
+        </tr>
+        <tr>
+          <td>Nepal Ice</td>
+          <td class="price-cell">450</td>
+          <td class="price-cell">350</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <div class="name">Hotel Namrun</div>
+  Prices in Nepali Rupees &middot; Subject to change without notice
+</footer>
+
+<script>
+  const links = Array.from(document.querySelectorAll('nav.trail a'));
+  const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+  const nav = document.getElementById('trailNav');
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const id = '#' + entry.target.id;
+      const link = links.find(a => a.getAttribute('href') === id);
+      if (!link) return;
+      if (entry.isIntersecting){
+        links.forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+        const navRect = nav.getBoundingClientRect();
+        const linkRect = link.getBoundingClientRect();
+        nav.scrollLeft += (linkRect.left - navRect.left) - 12;
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+  sections.forEach(s => s && obs.observe(s));
+</script>
+
+</body>
+</html>
